@@ -51,7 +51,7 @@ openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -in game.tar.gz.enc 
 
 ## Troubleshooting
 
-- `bad decrypt` / `not in gzip format` → wrong key. Keys never contain **I, O, 0 or 1**.
+- Typed the key wrong? The script says so and lets you try again. **Esc** quits. Keys never contain **I, O, 0 or 1**.
 - macOS: `unknown option -pbkdf2` → `brew install openssl` and use that `openssl`.
 
 ## Owner: edit and re-publish
