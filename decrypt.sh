@@ -71,10 +71,10 @@ for i in "${!files[@]}"; do
   f=${files[$i]}
   if (( i > 0 )) && ! check "$f" "$tmp"; then echo "Could not decrypt $f with this key." >&2; status=1; continue; fi
   if (( source_mode )); then
-    tar -xzf "$tmp" -C "$here" && echo "Done. Source decrypted into: $here" || status=1
+    tar -xz -C "$here" < "$tmp" && echo "Done. Source decrypted into: $here" || status=1
   else
     case $f in
-      *.tar.gz.enc) tar -xzf "$tmp" -C "$(dirname "$f")" && echo "Done: folder extracted next to $f" || status=1 ;;
+      *.tar.gz.enc) tar -xz -C "$(dirname "$f")" < "$tmp" && echo "Done: folder extracted next to $f" || status=1 ;;
       *.enc)        cp "$tmp" "${f%.enc}" && echo "Done: ${f%.enc}" || status=1 ;;
       *)            echo "Skipping $f (not a .enc file)" >&2 ;;
     esac
