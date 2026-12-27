@@ -1,0 +1,13 @@
+# git-vault: EVERYTHING is ignored except the encrypted vault and the public helper files.
+# Plaintext project files can never be committed by accident.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/decrypt.sh
+!/LICENSE
+!/LICENSE.md
+!/LICENSE.txt
+!/vault/
+/vault/*
+!/vault/source.tar.gz.enc

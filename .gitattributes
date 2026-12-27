@@ -1,0 +1,2 @@
+*.enc       binary
+decrypt.sh  text eol=lf
